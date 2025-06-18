@@ -1,19 +1,15 @@
 # Welcome to Thuja Wiki!
 
-**Thuja** is designed with an eye on ["model view update"](https://guide.elm-lang.org/architecture/) style of architecture. 
+Thuja (_pronounce:_ [/ˈθuː.jə/](https://www.youtube.com/watch?v=bJosjIxrhQo)) is a minimalistic [F#](https://fsharp.org) library to build terminal user interfaces.
 
+It provides different view elements and layout options, keyboard input processing, subscriptions mechanism, simple styles with colors and attributes, proposes to use ["model view update"](https://guide.elm-lang.org/architecture/) style of architecture.
 
-## Basic concepts 
+### Table of contents
 
-**Model** represents the application's state, defined as an immutable data structure.
-
-**View** is a function that takes the model as input and produces a visual representation of the user interface, composed of _view elements_.
-
-**Update** is a function that takes a _message_ and the current model as input, and produces a new model and, optionally, new _commands_ to process.
-
-The user interface is typically updated as follows:
-
-- The user interacts with the view, triggering a message;
-- The update function receives the message and the current model;
-- The update function calculates a new model based on the message and the current model;
-- The view function takes the new model and renders the updated UI.
+1. [Basic concepts](https://github.com/HenryKovalevsky/Thuja/wiki/Basics)
+2. [Layout](https://github.com/HenryKovalevsky/Thuja/wiki/Layout)
+3. [Elements](https://github.com/HenryKovalevsky/Thuja/wiki/Elements)
+4. [Styles](https://github.com/HenryKovalevsky/Thuja/wiki/Styles)
+5. [Input processing](https://github.com/HenryKovalevsky/Thuja/wiki/Input)
+6. [Subscriptions](https://github.com/HenryKovalevsky/Thuja/wiki/Subscriptions)
+7. [Examples](https://github.com/HenryKovalevsky/Thuja/wiki/Examples)
