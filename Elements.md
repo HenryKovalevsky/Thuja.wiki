@@ -1,8 +1,19 @@
 ## Elements
 
-#### Panel
+### Panel
 
 Panel is like a region with a border.
+
+Example:
+
+```fsharp
+let view = 
+  region [ Width 40; Height 10; Align Center ] [
+    panel [ BorderStyle Double; BorderColor (Hex "#c087f2") ] []
+  ]
+```
+
+[[images/panel.png]]
 
 Specification:
 
@@ -25,9 +36,22 @@ val panel:
     region: View.Region -> View.ViewTree
 ```
 
-#### Text
+### Text
 
 Prints text with different options.
+
+Example:
+
+```fsharp
+let view = 
+  text [ TextAlign Center; Color (Hex "#c0ffee") ] """
+  🛸
+   I WANT TO
+   BELIEVE
+  """
+```
+
+[[images/text.png]]
 
 Specification:
 
@@ -62,9 +86,25 @@ val text:
     content: string -> region: View.Region -> View.ViewTree
 ```
 
-#### List
+### List
 
 List element is useful for creating simple menu views.
+
+Example:
+
+```fsharp
+let selected = 1
+let view = 
+  list [
+    "📁 Home/"
+    "📁 distribs/"
+    "📁 repos/"
+    "📁 scripts/"
+    "📁 software/"
+  ] selected
+```
+
+[[images/list.png]]
 
 Specification:
 
@@ -74,9 +114,31 @@ val list:
     index: int -> region: View.Region -> View.ViewTree
 ```
 
-#### Table
+### Table
 
 Simple table made of columns, rows and text elements.
+
+Example:
+
+```fsharp
+let model = 
+  {| Headers = [ "PLAYER"; "AGE"; "RANK"; "COUNTRY" ]
+     Columns = [ Fraction 1; Fraction 1; Fraction 1; Fraction 1 ]
+     Data = [
+       [ "Fan Zhendong";      "28"; "████████▊"; "CN" ]
+       [ "Wang Chuqin";       "24"; "██████▊  "; "CN" ]
+       [ "Harimoto Tomokazu"; "21"; "██████▋  "; "JP" ]
+       [ "Calderano Hugo";    "29"; "█████▊   "; "BR" ] 
+       [ "Ovtcharov Dmitry";  "37"; "████▌     "; "DE" ]  
+     ] |}
+
+let view =
+  panel [] [
+    table [ Columns model.Columns ] model.Headers model.Data
+  ]
+```
+
+[[images/table.png]]
 
 Specification:
 
@@ -95,9 +157,28 @@ val table:
       region: View.Region -> View.ViewTree
 ```
 
-#### Raw
+### Raw
 
 Raw element allows to redirect stdout from external sources (e.g. sixels graphic).
+
+Example:
+
+```fsharp
+#r "nuget: SixPix"
+
+open SixPix
+
+let getSixels (filePath : string) (width, height) =
+  use encoder = Sixel.CreateEncoder filePath
+  let size = Sixel.GetCellSize()
+  encoder.Resize(0, height * size.Height) |> ignore
+  encoder.Encode()
+
+let view = 
+  raw getSixels @"path-to-image.jpg"
+```
+
+[[images/raw.png]]
 
 Specification:
 
@@ -108,9 +189,22 @@ val raw:
     when 'model: equality
 ```
 
-#### Rule
+### Rule
 
 Rule is just a horizontal or vertical divider.
+
+Example:
+
+```fsharp
+let view =
+  rows [ Absolute 1; Absolute 1; Fraction 100 ] [
+    text [ Color Yellow ] "Unacceptable!!"
+    hr [ RuleColor Yellow ]
+    raw getSixels @"path-to-image.jpg"
+  ]
+```
+
+[[images/rule.png]]
 
 Specification:
 
@@ -130,9 +224,21 @@ val vr:
     region: View.Region -> View.ViewTree
 ```
 
-#### Empty
+### Empty
 
 Useful for gaps in layout.
+
+Example:
+
+```fsharp
+let view =
+  columns [ Fraction 50; Fraction 50 ] [
+    empty
+    panel [] []
+  ]
+```
+
+[[images/empty.png]]
 
 ```fsharp
 val empty: View.Region -> View.ViewTree

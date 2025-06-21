@@ -76,7 +76,6 @@ let view =
 
 [[images/region.png]]
 
-
 Specification:
 ```fsharp
 type Align =
