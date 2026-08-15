@@ -149,6 +149,7 @@ type TableProps =
   | Columns of LayoutProps list
   | BorderStyle of BorderStyle
   | BorderColor of Color
+  | TextAlign of Align
   | CellStyle of row: int * column: int  * foreground: Color * background: Color
 ```
 
