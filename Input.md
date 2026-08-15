@@ -57,6 +57,5 @@ let keyBindings = function
 // program
 Program.make model view update
 |> Program.withKeyBindings keyBindings
-|> Program.withTutuBackend
 |> Program.run
 ```

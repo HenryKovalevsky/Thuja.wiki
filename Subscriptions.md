@@ -28,7 +28,6 @@ let subscription dispatch =
 // program
 Program.make model view update
 |> Program.withSubscriptions [subscription]
-|> Program.withTutuBackend
 |> Program.run
 
 ```

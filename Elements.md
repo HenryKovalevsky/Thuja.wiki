@@ -147,6 +147,9 @@ type TableProps =
   | HeadersStyle of foreground: Color * background: Color
   | RowsStyle of foreground: Color * background: Color
   | Columns of LayoutProps list
+  | BorderStyle of BorderStyle
+  | BorderColor of Color
+  | CellStyle of row: int * column: int  * foreground: Color * background: Color
 ```
 
 ```fsharp

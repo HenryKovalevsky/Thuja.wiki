@@ -43,7 +43,6 @@ Than we build and run program:
 // program
 Program.make counter view update
 |> Program.withKeyBindings Cmd.ofMsg // use keyboard input as messages
-|> Program.withTutuBackend // cross-term backend implementation
 |> Program.run
 ```
 
