@@ -16,12 +16,15 @@ type KeyInput =
   | Delete
   | Tab
   | BackTab
+  | Escape 
+  | Spacebar
 
 [<Flags>]
 type KeyModifiers =
-  | Shift = 1
-  | Ctrl = 2
-  | Alt = 4
+  | None = 0b000 
+  | Alt = 0b001 
+  | Shift = 0b010 
+  | Ctrl = 0b100  
 ```
 
 ```fsharp
